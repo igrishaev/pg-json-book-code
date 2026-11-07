@@ -1,4 +1,39 @@
 
+explain analyze
+select id from applications
+where doc ->> 'application_id' = '638646';
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                     QUERY PLAN                                                                     │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Index Scan using idx_applications_application_id_text on applications  (cost=0.42..8.44 rows=1 width=16) (actual time=0.049..0.051 rows=1 loops=1) │
+│   Index Cond: ((doc ->> 'application_id'::text) = '638646'::text)                                                                                  │
+│ Planning Time: 0.287 ms                                                                                                                            │
+│ Execution Time: 0.075 ms                                                                                                                           │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+drop index idx_applications_application_id_text;
+
+explain analyze
+select id from applications where doc ->> 'application_id' = '638646';
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                   QUERY PLAN                                                                    │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Bitmap Heap Scan on applications  (cost=152.01..156.02 rows=1 width=16) (actual time=10.244..10.245 rows=1 loops=1)                             │
+│   Recheck Cond: ((doc ->> 'application_id'::text) = '638646'::text)                                                                             │
+│   Heap Blocks: exact=1                                                                                                                          │
+│   ->  Bitmap Index Scan on idx_applications_application_id_trgm  (cost=0.00..152.01 rows=1 width=0) (actual time=10.232..10.232 rows=1 loops=1) │
+│         Index Cond: ((doc ->> 'application_id'::text) = '638646'::text)                                                                         │
+│ Planning Time: 1.250 ms                                                                                                                         │
+│ Execution Time: 10.730 ms                                                                                                                       │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+create unique index if not exists
+idx_applications_application_id_text
+on applications using btree
+((doc->>'application_id'));
+
+
 select
     id, doc
 from
