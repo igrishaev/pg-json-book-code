@@ -880,6 +880,10 @@ create index idx_application_comment_tsvector
 on applications
 using gin (to_tsvector('english', doc->>'comment'));
 
+create index idx_application_comment_tsvector
+on applications
+using gin (to_tsvector(lang, doc->>'comment'));
+
 
 
 
