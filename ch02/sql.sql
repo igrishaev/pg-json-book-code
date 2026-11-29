@@ -695,7 +695,7 @@ user['age'] = '30'::jsonb
 user['age'] = to_jsonb(30)
 
 update goods set
-    attrs['processor.family'] = to_jsonb('ARM M4')
+    attrs['processor.family'] = to_jsonb('ARM M4'::text)
 where id = 2
 returning *;
 
