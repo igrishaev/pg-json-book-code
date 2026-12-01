@@ -504,14 +504,14 @@ limit 10;
 
 select from entity where a = 1;
 select from entity where b = 'test';
-select from entity where c = true;
+select from entity where c = '2025-01-01'::date;
+
 
 select from entity
 where
         a = 1
     and b = 'test'
-    and c = true;
-
+    and c = '2025-01-01'::date;
 
 /////////////
 
@@ -946,7 +946,7 @@ from
     applications
 where
         (doc #>> '{application_id}') ilike '%12345%'
-    and (doc #>> '{organization,short_name}') ilike 'Acme'
+    and (doc #>> '{organization,short_name}') ilike '%Acme%'
     and (doc #>> '{created_by,name}') ilike '%Maria%'
     and (doc #>> '{comment}') ilike '%reconciliation%'
 limit

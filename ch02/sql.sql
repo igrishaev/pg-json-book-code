@@ -705,15 +705,3 @@ prepare app_update as
 update applications set
     doc = doc || $2::jsonb
 where id = $1::uuid;
-
-
-select from entity where a = 1;
-select from entity where b = 'test';
-select from entity where c = '2025-01-01'::date;
-
-
-select from entity
-where
-        a = 1
-    and b = 'test'
-    and c = '2025-01-01'::date;
