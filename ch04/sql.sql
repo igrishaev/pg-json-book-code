@@ -953,13 +953,13 @@ limit
     100;
 
 
-(doc #>> '{path.to.field}') ilike '%12345%'
+(doc #>> '{path,to,field}') ilike '%12345%'
 
 
 create index if not exists
 idx_applications_trgm_path_to_field
 on applications using gin
-((doc #>> '{path.to.field}') gin_trgm_ops);
+((doc #>> '{path,to,field}') gin_trgm_ops);
 
 analyze applications;
 
