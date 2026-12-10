@@ -1402,7 +1402,10 @@ SELECT cron.schedule(
   'truncate-historical-records',
   '15 2 * * 1-5',
   $$
-    delete from history_table where created_at < now() - interval '3 months';
+    delete from some_table
+    where
+          status = 'deleted'
+      and created_at < now() - interval '1 year';
   $$
 );
 

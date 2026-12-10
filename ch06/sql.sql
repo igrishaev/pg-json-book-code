@@ -306,6 +306,12 @@ select id from applications
 where doc['departments'] @@ '$.users.size() > 2 '
 limit 10;
 
+
+select id from applications
+where doc @@ 'exists($.meta.flags.to_migrate)'
+limit 10;
+
+
 ┌──────────────────────────────────────┐
 │                  id                  │
 ├──────────────────────────────────────┤
@@ -410,6 +416,13 @@ limit 100
 select id, doc from applications
 where doc @@ $jsonpath$$.departments.users.email == "user_65@test.com"$jsonpath$
 limit 10;
+
+select id, doc from applications
+where doc @@ $_path_6351_$$.departments.users.email == "user_65@test.com"$_path_6351_$
+limit 10;
+
+
+
 
 where doc @@ '$.attrs.application_id == 12345'
 
