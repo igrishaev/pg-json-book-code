@@ -84,11 +84,11 @@ HINT:  debug
 
 
 
-create or replace function py_datetime_test2(dt_iso timestamptz)
+create or replace function py_datetime_test2(ts timestamptz)
 returns int8
 language plpython3u as $$
     from datetime import datetime
-    dt = datetime.fromisoformat(dt_iso)
+    dt = datetime.fromisoformat(ts)
     plpy.info("argument: %s, type: %s" % (dt, type(dt)), hint="debug")
     return dt.year
 $$;
