@@ -790,6 +790,11 @@ from
 {"op": "replace", "path": "/some_field", "value": "foo"}
 
 
+[
+    {"op": "add", "path": "/status", "value": "pending"},
+    {"op": "add", "path": "/sum", "value": 110},
+    {"op": "replace", "path": "/comment", "value": "some text"}
+]
 
 create or replace function py_apply_patch(doc jsonb, patch jsonb)
 returns jsonb
