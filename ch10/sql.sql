@@ -39,7 +39,7 @@ select
 from
     applications
 where
-        (doc #>> '{application_id}')          =     '12345'
+        (doc #>> '{application_id}')          ilike '%12345%'
     and (doc #>> '{organization,short_name}') ilike '%acme%'
     and (doc #>> '{created_by,name}')         ilike '%maria%'
     and (doc #>> '{comment}')                 ilike '%reconciliation%'
