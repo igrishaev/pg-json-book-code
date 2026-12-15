@@ -795,6 +795,14 @@ select plainto_tsquery('russian', 'все животные равны');
 └───────────────────┘
 
 
+select phraseto_tsquery('russian', 'все животные равны');
+┌─────────────────────┐
+│  phraseto_tsquery   │
+├─────────────────────┤
+│ 'животн' <-> 'равн' │
+└─────────────────────┘
+
+
 alter table applications add column lang text null;
 
 alter table applications add column lang regconfig null;
