@@ -912,6 +912,15 @@ using gin (to_tsvector(lang, doc->>'comment'));
 
 
 
+  select * from (
+    select id, 50 as rank
+    from applications
+    where to_tsvector(lang, doc->>'comment') @@ to_tsquery(lang, '12398')
+    limit 50
+  ) as sub5
+
+
+
 ┌──────────────────────────────────────┬──────┐
 │                  id                  │ rank │
 ├──────────────────────────────────────┼──────┤
