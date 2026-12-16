@@ -803,6 +803,14 @@ select phraseto_tsquery('russian', 'все животные равны');
 └─────────────────────┘
 
 
+select websearch_to_tsquery('english', 'python or java "exception handling" -php');
+┌───────────────────────────────────────────────────┐
+│               websearch_to_tsquery                │
+├───────────────────────────────────────────────────┤
+│ 'python' | 'java' & 'except' <-> 'handl' & !'php' │
+└───────────────────────────────────────────────────┘
+
+
 alter table applications add column lang text null;
 
 alter table applications add column lang regconfig null;
