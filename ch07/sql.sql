@@ -199,6 +199,36 @@ select
 from
     applications,
     json_table(doc, '$' columns(
+        app_id integer path '$.application_id',
+        status text path '$.status',
+        created_at timestamptz path '$.created_at',
+        created_by text path '$.created_by.name',
+        org_short_name text path '$.organization.short_name',
+        nested path '$.departments[*]' columns(
+            dep_code text path '$.code',
+            dep_name text path '$.name',
+            nested path '$.users[*]' columns(
+                user_name text path '$.name',
+                user_role text path '$.role'
+            )
+        )
+    )) as jt
+where
+    jt.status in ('active', 'pending')
+    and jt.created_at > now() - interval '3 months'
+order by
+    jt.created_at
+limit
+    1000;
+
+
+
+
+select
+    jt.*
+from
+    applications,
+    json_table(doc, '$' columns(
         application_id int         path '$.application_id',
         status         text        path '$.status',
         assigned_to    text        path '$.assigned_to',
