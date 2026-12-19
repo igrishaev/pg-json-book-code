@@ -322,3 +322,33 @@ $$ where id = 1001;
 update items set props = $$
     {"cloth.color": "white", "cloth.size": ["L","X","XL"]}
 $$ where id = 2001;
+
+select
+    item_id,
+    jsonb_object_agg(property, value) as props
+from item_props
+group by item_id;
+
+
+┌─────────┬──────────────────────────────────────────────────────────┐
+│ item_id │                          props                           │
+├─────────┼──────────────────────────────────────────────────────────┤
+│    1002 │ {"laptop.mem_freq": "3200", "laptop.cpu_count": "12"}    │
+│    1001 │ {"laptop.cpu_count": "10"}                               │
+│    3001 │ {"food.box_mass": "1400", "food.diet_note": "no gluten"} │
+│    3002 │ {"food.box_mass": "1200", "food.diet_note": "no sugar"}  │
+│    2002 │ {"cloth.size": "XXL,S", "cloth.color": "blue"}           │
+│    2001 │ {"cloth.size": "L,X,XL", "cloth.color": "white"}         │
+└─────────┴──────────────────────────────────────────────────────────┘
+
+
+update items
+set props = grouped.props
+from (
+    select
+        item_id,
+        jsonb_object_agg(property, value) as props
+    from item_props
+    group by item_id
+) as grouped
+where items.id = grouped.item_id;
