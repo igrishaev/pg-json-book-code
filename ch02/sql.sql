@@ -705,3 +705,55 @@ prepare app_update as
 update applications set
     doc = doc || $2::jsonb
 where id = $1::uuid;
+
+---------
+
+create table goods (
+    sku text primary key,
+    title text,
+    category text,
+    price integer
+);
+
+insert into goods values
+    ('Asus62HF', 'Laptop',  'computers',  56000),
+    ('5236/XXL', 'T-shirt', 'cloth',      2300),
+    ('623/A/HS', 'Pencil',  'stationery', 10);
+
+prepare stmt as
+with json as (
+    select
+        item->>'sku' as sku,
+        item->>'title' as title
+    from
+        jsonb_array_elements($1::jsonb) as item
+)
+select
+    db is null            as json_only,
+    json is null          as db_only,
+    db is not null        as both,
+    db.title              as db_title,
+    json.title            as json_title,
+    db.title = json.title as title_match
+from
+    goods as db
+full join json on db.sku = json.sku;
+
+execute stmt($$[
+ {"sku": "5236/XXL", "title": "T-shirt"},
+ {"sku": "623/A/HS", "title": "Black pen"},
+ {"sku": "UWII5133", "title": "Tea spoon"}
+]$$);
+
+┌───────────┬─────────┬──────┬──────────┬────────────┬─────────────┐
+│ json_only │ db_only │ both │ db_title │ json_title │ title_match │
+├───────────┼─────────┼──────┼──────────┼────────────┼─────────────┤
+│ f         │ t       │ t    │ Laptop   │ <null>     │ <null>      │
+│ f         │ f       │ t    │ T-shirt  │ T-shirt    │ t           │
+│ f         │ f       │ t    │ Pencil   │ Black pen  │ f           │
+│ t         │ f       │ f    │ <null>   │ Tea spoon  │ <null>      │
+└───────────┴─────────┴──────┴──────────┴────────────┴─────────────┘
+
+\set goods_file `cat ch02/goods.json`
+
+execute stmt(:'goods_file');
